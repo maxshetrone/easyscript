@@ -1,3 +1,11 @@
+> **A quick note about EasyScript**
+>
+> EasyScript was fully coded with AI. I made it because I've always had trouble
+> coding in other languages like Python, HTML, JavaScript, and others, and I just
+> wanted a really easy language I could use to build some projects. It's meant
+> for fun and learning, and it's not recommended for important or big projects -
+> please use a more established language when reliability matters.
+
 # EasyScript
 
 ![EasyScript version](https://img.shields.io/badge/version-1.3.0-7c3aed)
