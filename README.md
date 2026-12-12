@@ -93,6 +93,11 @@ The language supports nested functions, default parameters, multi-line
 expressions, imports, `global`, lists and backtick raw text. The full syntax and
 command reference is in [`engine/SYNTAX.md`](engine/SYNTAX.md).
 
+If the syntax is not the hard part and you are not sure how to turn an idea
+into steps, read [`engine/LOGIC.md`](engine/LOGIC.md). It walks through the
+`show_guesses` function from the example game and gives reusable patterns for
+guards, loops, counters, searches and building lists.
+
 ## What's new in 1.3?
 
 - **Native desktop GUI windows** using WebView2 through the optional
@@ -198,6 +203,7 @@ engine/
     requirements-build.txt PyInstaller build dependency
     requirements-desktop.txt optional native-window dependency
     SYNTAX.md              complete language and command reference
+    LOGIC.md               beginner guide for planning and debugging logic
     BUILDING.md            .exe build guide
     tests/
         test.ez            The Number Oracle game
@@ -237,6 +243,7 @@ instructions.
 ## Documentation
 
 - [Language and command reference](engine/SYNTAX.md)
+- [Thinking through logic](engine/LOGIC.md)
 - [Building a Windows executable](engine/BUILDING.md)
 - [VS Code extension guide](vscode-extension/README.md)
 - [License](LICENSE)

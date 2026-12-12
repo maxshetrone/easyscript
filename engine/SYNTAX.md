@@ -13,11 +13,12 @@ It borrows the best parts of Python and Lua:
 * `ez build` can package a finished Windows `.exe`.
 * The engine translates the whole file to Python, then runs it.
 
-The little showcase game is [`test.ez`](test.ez), with its imported helper
-[`oracle_style.ez`](oracle_style.ez). The desktop-GUI example is
-[`gui_demo.ez`](gui_demo.ez). The engine files start at
+The little showcase game is [`test.ez`](tests/test.ez), with its imported helper
+[`oracle_style.ez`](tests/oracle_style.ez). The desktop-GUI example is
+[`gui_demo.ez`](tests/gui_demo.ez). The engine files start at
 [`easyscript.py`](easyscript.py), and packaging details are in
-[`BUILDING.md`](BUILDING.md).
+[`BUILDING.md`](BUILDING.md). For a beginner-friendly guide to turning an idea
+into logic, see [`LOGIC.md`](LOGIC.md).
 
 **Contents:** [Quick start](#quick-start) ·
 [Indentation](#indentation-and-blocks) · [Values](#values) ·
@@ -25,6 +26,7 @@ The little showcase game is [`test.ez`](test.ez), with its imported helper
 [Imports](#imports) · [Multi-line expressions](#multi-line-expressions) ·
 [Console & input](#console-output-and-input) · [Operators](#operators) ·
 [Conditionals](#conditionals) · [Loops](#loops) · [Functions](#functions) ·
+[Thinking through logic](LOGIC.md) ·
 [Desktop GUIs](#desktop-guis) ·
 [Lists](#lists-and-indexing) ·
 [Built-in commands](#built-in-command-reference) ·
@@ -39,11 +41,11 @@ The little showcase game is [`test.ez`](test.ez), with its imported helper
 With `ez` on your PATH:
 
 ```powershell
-ez engine/test.ez
-ez engine/test.ez --show-python
-ez engine/test.ez --seed 42
-ez engine/gui_demo.ez
-ez build engine/gui_demo.ez --onedir
+ez engine/tests/test.ez
+ez engine/tests/test.ez --show-python
+ez engine/tests/test.ez --seed 42
+ez engine/tests/gui_demo.ez
+ez build engine/tests/gui_demo.ez --onedir
 ```
 
 From inside the `engine` folder:
@@ -827,6 +829,11 @@ sort(items)
 greet("Ada")
 ```
 
+If you know the syntax but are not sure how to turn an idea into a reliable
+sequence of steps, the [Logic guide](LOGIC.md) is a slower walkthrough. It
+reconstructs `show_guesses` from the example game and covers guard clauses,
+accumulators, counters, searches, list building, input loops and debugging.
+
 ---
 
 ## Desktop GUIs
@@ -847,7 +854,7 @@ Install the optional native bridge once:
 python -m pip install -r engine/requirements-desktop.txt
 ```
 
-The complete example is [`gui_demo.ez`](gui_demo.ez).
+The complete example is [`tests/gui_demo.ez`](tests/gui_demo.ez).
 
 ### A first window
 
@@ -1038,7 +1045,7 @@ The `ez build` command validates the program and packages it with PyInstaller:
 
 ```powershell
 python -m pip install -r engine/requirements-build.txt
-ez build engine/gui_demo.ez
+ez build engine/tests/gui_demo.ez
 ```
 
 The default is a single self-contained `.exe` in `dist/`. Use `--onedir` (or
@@ -1046,10 +1053,10 @@ The default is a single self-contained `.exe` in `dist/`. Use `--onedir` (or
 and a `data` folder:
 
 ```powershell
-ez build engine/gui_demo.ez --onedir --name EasyGuiDemo
-ez build engine/gui_demo.ez --windowed --icon app.ico
-ez build engine/gui_demo.ez --include sounds --include config.json
-ez build engine/gui_demo.ez --dry-run
+ez build engine/tests/gui_demo.ez --onedir --name EasyGuiDemo
+ez build engine/tests/gui_demo.ez --windowed --icon app.ico
+ez build engine/tests/gui_demo.ez --include sounds --include config.json
+ez build engine/tests/gui_demo.ez --dry-run
 ```
 
 `--windowed` hides the console for a GUI-only program. `--include` copies files
