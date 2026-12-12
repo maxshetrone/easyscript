@@ -1,0 +1,334 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "EasyScript",
+  "scopeName": "source.easyscript",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#function-definition"
+    },
+    {
+      "include": "#set-declaration"
+    },
+    {
+      "include": "#constant-declaration"
+    },
+    {
+      "include": "#for-each"
+    },
+    {
+      "include": "#give-back"
+    },
+    {
+      "include": "#booleans"
+    },
+    {
+      "include": "#nothing"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#operator-is"
+    },
+    {
+      "include": "#operator-membership"
+    },
+    {
+      "include": "#operator-logical"
+    },
+    {
+      "include": "#keyword-io"
+    },
+    {
+      "include": "#keyword-declaration"
+    },
+    {
+      "include": "#keyword-control"
+    },
+    {
+      "include": "#invalid-operators"
+    },
+    {
+      "include": "#operator-assignment"
+    },
+    {
+      "include": "#operator-arithmetic"
+    },
+    {
+      "include": "#operator-comparison"
+    },
+    {
+      "include": "#function-calls"
+    },
+    {
+      "include": "#list-punctuation"
+    },
+    {
+      "include": "#colon-punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.easyscript",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.easyscript",
+          "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "string.quoted.single.easyscript",
+          "match": "'(?:[^'\\\\]|\\\\.)*'"
+        },
+        {
+          "name": "string.raw.easyscript",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.easyscript",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "function-definition": {
+      "patterns": [
+        {
+          "match": "\\b(function)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.function.easyscript"
+            },
+            "2": {
+              "name": "entity.name.function.easyscript"
+            }
+          }
+        }
+      ]
+    },
+    "set-declaration": {
+      "patterns": [
+        {
+          "match": "\\b(set)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.declaration.easyscript"
+            },
+            "2": {
+              "name": "variable.other.readwrite.easyscript"
+            }
+          }
+        }
+      ]
+    },
+    "constant-declaration": {
+      "patterns": [
+        {
+          "match": "\\b(constant)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.declaration.easyscript"
+            },
+            "2": {
+              "name": "variable.other.constant.easyscript"
+            }
+          }
+        }
+      ]
+    },
+    "for-each": {
+      "patterns": [
+        {
+          "match": "\\b(for)\\s+(each)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(in)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.easyscript"
+            },
+            "2": {
+              "name": "keyword.control.loop.easyscript"
+            },
+            "3": {
+              "name": "variable.other.readwrite.easyscript"
+            },
+            "4": {
+              "name": "keyword.operator.membership.easyscript"
+            }
+          }
+        }
+      ]
+    },
+    "give-back": {
+      "patterns": [
+        {
+          "match": "\\b(give)\\s+(back)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.return.easyscript"
+            },
+            "2": {
+              "name": "keyword.control.return.easyscript"
+            }
+          }
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.easyscript",
+          "match": "\\b(?:true|false)\\b"
+        }
+      ]
+    },
+    "nothing": {
+      "patterns": [
+        {
+          "name": "constant.language.null.easyscript",
+          "match": "\\bnothing\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.easyscript",
+          "match": "\\b(?:abs|ask_number|ask_yes_no|bold|ceil|chance|clear|color|ends_with|floor|gui_start|index_of|insert|is_number|join|length|lower|max|min|number|pick|pop|push|quit|random|range|remove|replace|reverse|round|shuffle|sort|split|sqrt|starts_with|sum|text|trim|type_of|ui_button|ui_divider|ui_heading|ui_input|ui_quit_button|ui_raw|ui_text|ui_value|upper|wait)\\b"
+        }
+      ]
+    },
+    "operator-is": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.easyscript",
+          "match": "\\bis\\b(?:\\s+not\\b)?"
+        }
+      ]
+    },
+    "operator-membership": {
+      "patterns": [
+        {
+          "name": "keyword.operator.membership.easyscript",
+          "match": "\\b(?:not\\s+in|in)\\b"
+        }
+      ]
+    },
+    "operator-logical": {
+      "patterns": [
+        {
+          "name": "keyword.operator.logical.easyscript",
+          "match": "\\b(?:and|or|not)\\b"
+        }
+      ]
+    },
+    "keyword-io": {
+      "patterns": [
+        {
+          "name": "keyword.other.io.easyscript",
+          "match": "\\b(?:say|ask)\\b"
+        }
+      ]
+    },
+    "keyword-declaration": {
+      "patterns": [
+        {
+          "name": "keyword.other.declaration.easyscript",
+          "match": "\\b(?:set|constant)\\b"
+        },
+        {
+          "name": "keyword.other.declaration.easyscript",
+          "match": "\\bglobal\\b"
+        },
+        {
+          "name": "keyword.declaration.function.easyscript",
+          "match": "\\bfunction\\b"
+        },
+        {
+          "name": "keyword.control.import.easyscript",
+          "match": "\\bimport\\b"
+        }
+      ]
+    },
+    "keyword-control": {
+      "patterns": [
+        {
+          "name": "keyword.control.easyscript",
+          "match": "\\b(?:if|elseif|else|while|repeat|times|for|each|stop|skip|give|back)\\b"
+        }
+      ]
+    },
+    "invalid-operators": {
+      "patterns": [
+        {
+          "name": "invalid.illegal.operator.easyscript",
+          "match": "==|!="
+        }
+      ]
+    },
+    "operator-assignment": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.easyscript",
+          "match": "="
+        }
+      ]
+    },
+    "operator-arithmetic": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.easyscript",
+          "match": "\\*\\*|[-+*/%]"
+        }
+      ]
+    },
+    "operator-comparison": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.easyscript",
+          "match": "<=|>=|<|>"
+        }
+      ]
+    },
+    "function-calls": {
+      "patterns": [
+        {
+          "name": "entity.name.function.call.easyscript",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+        }
+      ]
+    },
+    "list-punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.list.easyscript",
+          "match": "[\\[\\]]"
+        }
+      ]
+    },
+    "colon-punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.colon.easyscript",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}

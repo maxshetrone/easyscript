@@ -1,0 +1,4 @@
+# Optional: embedded native desktop windows instead of the chromeless
+# Edge/Chrome app-window fallback. Install with:
+#   python -m pip install -r engine/requirements-desktop.txt
+pywebview>=6.2

@@ -1,0 +1,77 @@
+EasyScript Attribution License 1.0
+
+Copyright (c) 2026 maxsh. All rights reserved.
+
+This license applies to the EasyScript project in this repository, including its
+source code, documentation, examples, configuration files, and associated
+materials (the "Original Project").
+
+1. Permission
+
+Subject to the conditions below, you are allowed to:
+
+  (a) download, view, copy, and run the Original Project;
+  (b) study and edit the source code;
+  (c) create modified versions and forks of the Original Project;
+  (d) publish and share forks and modified versions, including on public code
+      hosting services; and
+  (e) use the Original Project and your modifications for personal, educational,
+      or commercial purposes.
+
+2. Conditions
+
+If you copy, modify, publish, or distribute the Original Project or a
+substantial portion of it, you must:
+
+  (a) keep this license file and all original copyright and attribution notices
+      with the copy or fork;
+  (b) give clear and prominent credit to the Original Project as "EasyScript"
+      and to its original author, maxsh, including a link to the original
+      repository when one is available;
+  (c) clearly identify any changes you make and state that your version is a
+      fork or modified version of EasyScript;
+  (d) not remove, hide, or alter the original copyright, license, or
+      attribution notices;
+  (e) not claim authorship, ownership, or credit for the Original Project, or
+      present the Original Project, or a substantially unchanged copy of it, as
+      your own original work;
+  (f) not use the name, username, or branding of the original author in a way
+      that suggests endorsement of your fork; and
+  (g) distribute your fork or modified version under this same license.
+
+You may identify and describe your own changes, but doing so does not give you
+credit for, or ownership of, the original EasyScript project. No one may take
+credit for the original work.
+
+3. Forks and redistribution
+
+Forks are permitted. A public fork must remain clearly identified as a fork of
+EasyScript and must retain the attribution and license requirements above. You
+may not post the Original Project, or a substantially unchanged copy of it, as
+your own project or under your own name without the required attribution.
+
+4. No warranty
+
+THE ORIGINAL PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR
+IN CONNECTION WITH THE ORIGINAL PROJECT OR THE USE OR OTHER DEALINGS IN THE
+ORIGINAL PROJECT.
+
+5. Termination
+
+Your rights under this license end automatically if you violate any of its
+conditions. If that happens, you must stop distributing the Original Project
+and any covered fork, and remove the covered material from public locations
+under your control.
+
+6. Reservation of rights
+
+All rights not expressly granted by this license are reserved by the copyright
+holder. This license does not grant permission to use the EasyScript name,
+logo, or other branding except for the factual attribution and fork labeling
+required above.
+
+This is a source-available license, not an OSI-approved open-source license.

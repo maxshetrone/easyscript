@@ -1,0 +1,11 @@
+// Shared presentation helpers for The Number Oracle.
+
+function divider(width = 40):
+    set line = ""
+    repeat width times:
+        set line = line + "-"
+    say color(line, "cyan")
+
+
+function title(word = "The Number Oracle"):
+    say bold(color(upper(word), "magenta"))

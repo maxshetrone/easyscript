@@ -1,0 +1,75 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pdb
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Packaging and build tools
+build/
+dist/
+*.spec
+*.vsix
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+_pyinstaller/
+PyInstaller/
+_build*/
+.build_probe/
+
+# EasyScript compiled programs and local build output
+*.exe
+*.msi
+*.pkg
+*.dmg
+*.app/
+*.zip
+*.7z
+*.rar
+
+# Temporary validation and debug files
+_gui_*
+_build_*
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Local editor and IDE settings
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+

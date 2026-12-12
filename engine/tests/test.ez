@@ -1,0 +1,141 @@
+// ======================================================
+//  THE NUMBER ORACLE - a small EasyScript guessing game
+// ======================================================
+// Run from the project root:
+//     ez engine/test.ez
+// Or from the engine folder:
+//     ez test.ez
+// Add --seed 1 to make the random numbers repeatable.
+
+import "oracle_style.ez"
+
+constant MIN_NUMBER = 1
+constant MAX_NUMBER = 50
+constant MAX_TRIES = 6
+
+
+function show_guesses(guesses):
+    if length(guesses) is 0:
+        say "You didn't make any guesses."
+        give back
+    say "Your guesses:"
+    // for each walks through a list; reverse returns a new list.
+    for each guess in reverse(guesses):
+        say "  - " + text(guess)
+
+
+function intro(player):
+    clear()
+    divider()
+    title()
+    divider()
+    say "Welcome, {player}!"
+    say "I'm thinking of a number between {MIN_NUMBER} and {MAX_NUMBER}."
+    say "You get {MAX_TRIES} guesses. I'll tell you if you're high or low."
+    say "Let's see what the crystal ball says..."
+    wait(0.4)
+
+
+function play_round(player):
+    set secret = random(MIN_NUMBER, MAX_NUMBER)
+    set guesses = []
+    set attempts = 0
+    set won = false
+
+    // A nested function can read variables from play_round, such as secret.
+    function warmth(
+        guess,
+        hot_word = "scorching hot!",
+    ):
+        set distance = abs(guess - secret)
+        if distance <= 3:
+            give back color(hot_word, "red")
+        elseif distance <= 8:
+            give back color("warm.", "yellow")
+        elseif distance <= 15:
+            give back color("chilly.", "cyan")
+        else:
+            give back color("freezing!", "blue")
+
+    divider()
+    say color("The oracle is thinking", "magenta")
+    repeat 3 times:
+        say "."
+        wait(0.15)
+    say "Good luck, {player}!"
+    say ""
+
+    while attempts < MAX_TRIES:
+        set guess = ask_number("Guess {attempts + 1} of {MAX_TRIES}: ")
+
+        if (
+            guess < MIN_NUMBER or
+            guess > MAX_NUMBER
+        ):
+            say color("Stay between {MIN_NUMBER} and {MAX_NUMBER}!", "yellow")
+            skip
+        if guess in guesses:
+            say color("You already tried {guess}.", "yellow")
+            skip
+
+        push(guesses, guess)
+        set attempts = attempts + 1
+
+        if guess is secret:
+            set won = true
+            stop
+        elseif guess < secret:
+            say "Too low. You're " + warmth(guess)
+        else:
+            say "Too high. You're " + warmth(guess)
+
+    divider()
+    if won:
+        if attempts is 1:
+            say color("A perfect first guess! You are legendary.", "green")
+        elseif attempts <= 3:
+            say color("Brilliant! You found it in {attempts} guesses.", "green")
+        else:
+            say color("You found it in {attempts} guesses!", "green")
+        show_guesses(guesses)
+        give back attempts
+
+    say color("Out of guesses! The number was {secret}.", "red")
+    show_guesses(guesses)
+    give back 0
+
+
+// -------------------- main program --------------------
+
+set player = trim(ask "What's your name? ")
+if player is "":
+    set player = "mystery guest"
+
+intro(player)
+
+set wins = 0
+set rounds = 0
+set best = 0
+set playing = true
+
+while playing:
+    set result = play_round(player)
+    set rounds = rounds + 1
+
+    if result is not 0:
+        set wins = wins + 1
+        if best is 0 or result < best:
+            set best = result
+            say color("New best score!", "green")
+
+    set playing = ask_yes_no("Play again? ")
+
+clear()
+divider()
+say color("Thanks for playing, {player}!", "cyan")
+say "You won {wins} of {rounds} round(s)."
+if best > 0:
+    say "Best score: {best} guess(es)."
+else:
+    say "The oracle wins this time. Better luck next time!"
+say color("Goodbye!", "magenta")

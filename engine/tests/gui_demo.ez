@@ -1,0 +1,45 @@
+// A small desktop GUI. Run it with:
+//     ez engine/gui_demo.ez
+//
+// The page is real HTML and CSS, but you build it with friendly ui_* commands.
+// gui_start opens an embedded desktop window when pywebview is installed, or a
+// chromeless Edge/Chrome app window otherwise. Buttons post an action back to
+// on_event; use global to change top-level state.
+
+set clicks = 0
+set message = "Click a button or type a name."
+
+function page():
+    ui_heading("EasyScript GUI")
+    ui_text("Clicks: " + text(clicks))
+    ui_text(message)
+    ui_divider()
+    ui_input("name", "Your name", ui_value("name"))
+    ui_button("Say hello", "greet")
+    ui_button("Add one click", "add")
+    ui_button("Reset", "reset")
+
+function on_event(action):
+    global clicks, message
+    if action is "add":
+        set clicks = clicks + 1
+        set message = "Nice click!"
+    elseif action is "reset":
+        set clicks = 0
+        set message = "Everything is fresh again."
+    elseif action is "greet":
+        set name = trim(ui_value("name"))
+        if name is "":
+            set message = "Type your name first."
+        else:
+            set message = "Hello, " + upper(name) + "!"
+
+// CSS is raw text in backticks, so its { braces } stay literal.
+// The fourth argument is optional custom CSS. Theme, opening mode,
+// port, and window mode can also be supplied after it; the defaults are fine.
+gui_start(
+    "EasyScript GUI Demo",
+    page,
+    on_event,
+    `.ez-heading { color: #c4b5fd; } .ez-card { max-width: 620px; }`,
+)

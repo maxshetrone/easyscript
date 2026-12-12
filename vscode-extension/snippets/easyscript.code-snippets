@@ -1,0 +1,555 @@
+{
+  "If block": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}:",
+      "    $0"
+    ],
+    "description": "An if block (indentation closes the block)."
+  },
+  "If / elseif / else chain": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition}:",
+      "    $2",
+      "elseif ${3:another condition}:",
+      "    $4",
+      "else:",
+      "    $0"
+    ],
+    "description": "A full if / elseif / else conditional chain."
+  },
+  "Multiline if condition": {
+    "prefix": "ifmulti",
+    "body": [
+      "if (",
+      "    ${1:condition1} and",
+      "    ${2:condition2}",
+      "):",
+      "    $0"
+    ],
+    "description": "An if header with a multi-line condition."
+  },
+  "Elseif branch": {
+    "prefix": "elseif",
+    "body": [
+      "elseif ${1:condition}:",
+      "    $0"
+    ],
+    "description": "An elseif branch aligned with its if."
+  },
+  "Else branch": {
+    "prefix": "else",
+    "body": [
+      "else:",
+      "    $0"
+    ],
+    "description": "An else branch aligned with its if."
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition}:",
+      "    $0"
+    ],
+    "description": "A while loop."
+  },
+  "Repeat N times": {
+    "prefix": "repeat",
+    "body": [
+      "repeat ${1:5} times:",
+      "    $0"
+    ],
+    "description": "A counted loop."
+  },
+  "For each loop": {
+    "prefix": "foreach",
+    "body": [
+      "for each ${1:item} in ${2:items}:",
+      "    $0"
+    ],
+    "description": "Loop through every item in a list or every character in text."
+  },
+  "Function": {
+    "prefix": "function",
+    "body": [
+      "function ${1:name}(${2:arguments}):",
+      "    $0"
+    ],
+    "description": "Define a function (nested functions are allowed)."
+  },
+  "Function with return": {
+    "prefix": "functionret",
+    "body": [
+      "function ${1:name}(${2:arguments}):",
+      "    ${3:body}",
+      "    give back ${4:value}"
+    ],
+    "description": "Define a function that returns a value."
+  },
+  "Function with defaults": {
+    "prefix": "functiondefaults",
+    "body": [
+      "function ${1:name}(",
+      "    ${2:required},",
+      "    ${3:optional} = ${4:default},",
+      "):",
+      "    $0"
+    ],
+    "description": "Define a function with a default parameter."
+  },
+  "Import module": {
+    "prefix": "import",
+    "body": [
+      "import \"${1:helpers.ez}\""
+    ],
+    "description": "Import another EasyScript file at the top of the program."
+  },
+  "Parenthesized expression": {
+    "prefix": "parens",
+    "body": [
+      "(",
+      "    ${1:first} +",
+      "    ${2:second}",
+      ")"
+    ],
+    "description": "A multi-line expression wrapped in parentheses."
+  },
+  "Give back": {
+    "prefix": "giveback",
+    "body": [
+      "give back ${1:value}"
+    ],
+    "description": "Return a value from a function."
+  },
+  "Stop loop": {
+    "prefix": "stop",
+    "body": [
+      "stop"
+    ],
+    "description": "Leave the nearest loop."
+  },
+  "Skip loop turn": {
+    "prefix": "skip",
+    "body": [
+      "skip"
+    ],
+    "description": "Jump to the next turn of the nearest loop."
+  },
+  "Set variable": {
+    "prefix": "set",
+    "body": [
+      "set ${1:name} = ${2:value}"
+    ],
+    "description": "Create or change a variable."
+  },
+  "Constant": {
+    "prefix": "constant",
+    "body": [
+      "constant ${1:NAME} = ${2:value}"
+    ],
+    "description": "Declare a top-level constant."
+  },
+  "Say / print": {
+    "prefix": "say",
+    "body": [
+      "say ${1:\"Hello, world!\"}"
+    ],
+    "description": "Print a line of output."
+  },
+  "Ask for text": {
+    "prefix": "ask",
+    "body": [
+      "set ${1:answer} = ask \"${2:Question: }\""
+    ],
+    "description": "Ask the user for a line of text."
+  },
+  "List literal": {
+    "prefix": "list",
+    "body": [
+      "[${1:item1}, ${2:item2}]"
+    ],
+    "description": "Create a list literal."
+  },
+  "abs": {
+    "prefix": "abs",
+    "body": [
+      "abs(${1:number})"
+    ],
+    "description": "Distance of a number from zero."
+  },
+  "ask_number": {
+    "prefix": "ask_number",
+    "body": [
+      "ask_number(\"${1:prompt}\")"
+    ],
+    "description": "Ask until a number is entered and return it."
+  },
+  "ask_yes_no": {
+    "prefix": "ask_yes_no",
+    "body": [
+      "ask_yes_no(\"${1:prompt}\")"
+    ],
+    "description": "Ask until yes/no is entered and return true or false."
+  },
+  "bold": {
+    "prefix": "bold",
+    "body": [
+      "bold(${1:value})"
+    ],
+    "description": "Make text bold in a terminal."
+  },
+  "ceil": {
+    "prefix": "ceil",
+    "body": [
+      "ceil(${1:number})"
+    ],
+    "description": "Round a number up."
+  },
+  "chance": {
+    "prefix": "chance",
+    "body": [
+      "chance(${1:percent})"
+    ],
+    "description": "Return true with a percentage chance."
+  },
+  "clear": {
+    "prefix": "clear",
+    "body": [
+      "clear()"
+    ],
+    "description": "Clear the terminal."
+  },
+  "color": {
+    "prefix": "color",
+    "body": [
+      "color(${1:text}, \"${2:green}\")"
+    ],
+    "description": "Wrap text in terminal colour."
+  },
+  "ends_with": {
+    "prefix": "ends_with",
+    "body": [
+      "ends_with(${1:text}, ${2:suffix})"
+    ],
+    "description": "Check whether text ends with a suffix."
+  },
+  "floor": {
+    "prefix": "floor",
+    "body": [
+      "floor(${1:number})"
+    ],
+    "description": "Round a number down."
+  },
+  "index_of": {
+    "prefix": "index_of",
+    "body": [
+      "index_of(${1:collection}, ${2:item})"
+    ],
+    "description": "Find an item or piece of text; returns -1 if missing."
+  },
+  "insert": {
+    "prefix": "insert",
+    "body": [
+      "insert(${1:list}, ${2:index}, ${3:value})"
+    ],
+    "description": "Insert a value into a list at an index."
+  },
+  "is_number": {
+    "prefix": "is_number",
+    "body": [
+      "is_number(${1:value})"
+    ],
+    "description": "Check whether a value is a number or numeric text."
+  },
+  "join": {
+    "prefix": "join",
+    "body": [
+      "join(${1:list}, ${2:separator})"
+    ],
+    "description": "Join a list into text."
+  },
+  "length": {
+    "prefix": "length",
+    "body": [
+      "length(${1:text_or_list})"
+    ],
+    "description": "Count characters in text or items in a list."
+  },
+  "lower": {
+    "prefix": "lower",
+    "body": [
+      "lower(${1:text})"
+    ],
+    "description": "Turn text into lowercase."
+  },
+  "max": {
+    "prefix": "max",
+    "body": [
+      "max(${1:first}, ${2:second})"
+    ],
+    "description": "Return the larger of two numbers."
+  },
+  "min": {
+    "prefix": "min",
+    "body": [
+      "min(${1:first}, ${2:second})"
+    ],
+    "description": "Return the smaller of two numbers."
+  },
+  "number": {
+    "prefix": "number",
+    "body": [
+      "number(${1:text_value})"
+    ],
+    "description": "Convert numeric text to a number, or return nothing."
+  },
+  "pick": {
+    "prefix": "pick",
+    "body": [
+      "pick(${1:list_or_text})"
+    ],
+    "description": "Pick a random item from a list or a random character from text."
+  },
+  "pop": {
+    "prefix": "pop",
+    "body": [
+      "pop(${1:list})"
+    ],
+    "description": "Remove and return the last item of a list."
+  },
+  "push": {
+    "prefix": "push",
+    "body": [
+      "push(${1:list}, ${2:value})"
+    ],
+    "description": "Add a value to the end of a list."
+  },
+  "quit": {
+    "prefix": "quit",
+    "body": [
+      "quit(\"${1:Goodbye!}\")"
+    ],
+    "description": "Stop the script, optionally printing a message."
+  },
+  "random": {
+    "prefix": "random",
+    "body": [
+      "random(${1:min}, ${2:max})"
+    ],
+    "description": "Random whole number between min and max (inclusive)."
+  },
+  "range": {
+    "prefix": "range",
+    "body": [
+      "range(${1:start}, ${2:end})"
+    ],
+    "description": "List of whole numbers from start to end, inclusive."
+  },
+  "remove": {
+    "prefix": "remove",
+    "body": [
+      "remove(${1:list}, ${2:value})"
+    ],
+    "description": "Remove the first matching item; returns true or false."
+  },
+  "replace": {
+    "prefix": "replace",
+    "body": [
+      "replace(${1:text}, ${2:old}, ${3:new})"
+    ],
+    "description": "Replace every occurrence of old text."
+  },
+  "reverse": {
+    "prefix": "reverse",
+    "body": [
+      "reverse(${1:text_or_list})"
+    ],
+    "description": "Return a reversed copy of text or a list."
+  },
+  "round": {
+    "prefix": "round",
+    "body": [
+      "round(${1:number}, ${2:places})"
+    ],
+    "description": "Round a number to the given decimal places."
+  },
+  "shuffle": {
+    "prefix": "shuffle",
+    "body": [
+      "shuffle(${1:list})"
+    ],
+    "description": "Return a new shuffled copy of a list."
+  },
+  "sort": {
+    "prefix": "sort",
+    "body": [
+      "sort(${1:list})"
+    ],
+    "description": "Sort a list in place and return it."
+  },
+  "split": {
+    "prefix": "split",
+    "body": [
+      "split(${1:text}, ${2:separator})"
+    ],
+    "description": "Split text into a list."
+  },
+  "sqrt": {
+    "prefix": "sqrt",
+    "body": [
+      "sqrt(${1:number})"
+    ],
+    "description": "Square root of a number."
+  },
+  "starts_with": {
+    "prefix": "starts_with",
+    "body": [
+      "starts_with(${1:text}, ${2:prefix})"
+    ],
+    "description": "Check whether text begins with a prefix."
+  },
+  "sum": {
+    "prefix": "sum",
+    "body": [
+      "sum(${1:list})"
+    ],
+    "description": "Add up all the numbers in a list."
+  },
+  "text": {
+    "prefix": "text",
+    "body": [
+      "text(${1:value})"
+    ],
+    "description": "Turn any value into display text."
+  },
+  "trim": {
+    "prefix": "trim",
+    "body": [
+      "trim(${1:text})"
+    ],
+    "description": "Remove spaces from both ends of text."
+  },
+  "type_of": {
+    "prefix": "type_of",
+    "body": [
+      "type_of(${1:value})"
+    ],
+    "description": "Get an EasyScript type name."
+  },
+  "upper": {
+    "prefix": "upper",
+    "body": [
+      "upper(${1:text})"
+    ],
+    "description": "Turn text into UPPERCASE."
+  },
+  "wait": {
+    "prefix": "wait",
+    "body": [
+      "wait(${1:seconds})"
+    ],
+    "description": "Pause for a number of seconds."
+  },
+  "Global statement": {
+    "prefix": "global",
+    "body": [
+      "global ${1:name}"
+    ],
+    "description": "Let a function change a top-level variable."
+  },
+  "GUI app": {
+    "prefix": "gui",
+    "body": [
+      "set ${1:count} = 0",
+      "",
+      "function page():",
+      "    ui_heading(\"${2:My App}\")",
+      "    ui_text(\"Count: \" + text(${1:count}))",
+      "    ui_button(\"${3:Click me}\", \"${4:add}\")",
+      "",
+      "function on_event(action):",
+      "    global ${1:count}",
+      "    if action is \"${4:add}\":",
+      "        set ${1:count} = ${1:count} + 1",
+      "",
+      "gui_start(\"${2:My App}\", page, on_event)"
+    ],
+    "description": "A complete desktop GUI with state, a page, and a button event."
+  },
+  "gui_start": {
+    "prefix": "gui_start",
+    "body": [
+      "gui_start(",
+      "    \"${1:My App}\",",
+      "    ${2:page},",
+      "    ${3:on_event},",
+      "    `${4:custom CSS}`,",
+      ")"
+    ],
+    "description": "Open a desktop GUI and run its page/event functions."
+  },
+  "ui_heading": {
+    "prefix": "ui_heading",
+    "body": [
+      "ui_heading(\"${1:Title}\", ${2:1})"
+    ],
+    "description": "Add a heading to a GUI page."
+  },
+  "ui_text": {
+    "prefix": "ui_text",
+    "body": [
+      "ui_text(${1:value})"
+    ],
+    "description": "Add a paragraph to a GUI page."
+  },
+  "ui_button": {
+    "prefix": "ui_button",
+    "body": [
+      "ui_button(\"${1:Click me}\", \"${2:add}\")"
+    ],
+    "description": "Add a button that sends an action to the event function."
+  },
+  "ui_input": {
+    "prefix": "ui_input",
+    "body": [
+      "ui_input(\"${1:name}\", \"${2:Placeholder}\", ui_value(\"${1:name}\"))"
+    ],
+    "description": "Add a text input and keep its submitted value."
+  },
+  "ui_value": {
+    "prefix": "ui_value",
+    "body": [
+      "ui_value(\"${1:name}\")"
+    ],
+    "description": "Read a submitted text input inside a GUI page or event."
+  },
+  "ui_divider": {
+    "prefix": "ui_divider",
+    "body": [
+      "ui_divider()"
+    ],
+    "description": "Add a horizontal divider to a GUI page."
+  },
+  "ui_raw": {
+    "prefix": "ui_raw",
+    "body": [
+      "ui_raw(`${1:<div>Trusted HTML</div>}`)"
+    ],
+    "description": "Add raw HTML to a GUI page."
+  },
+  "ui_quit_button": {
+    "prefix": "ui_quit_button",
+    "body": [
+      "ui_quit_button(\"${1:Close}\")"
+    ],
+    "description": "Add a button that closes the GUI."
+  },
+  "Raw text": {
+    "prefix": "raw",
+    "body": [
+      "`${1:raw text with {braces} and // no interpolation}`"
+    ],
+    "description": "Literal text for CSS, HTML, or anything with braces."
+  }
+}
